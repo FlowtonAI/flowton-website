@@ -83,6 +83,20 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
+// Google Maps loads only after a click, so nothing goes to Google before that
+document.querySelectorAll('.map-load button').forEach((button) => {
+  button.addEventListener('click', () => {
+    const box = button.closest('.map-load');
+    const map = document.createElement('iframe');
+    map.src = box.dataset.src;
+    map.title = box.dataset.title;
+    map.referrerPolicy = 'no-referrer-when-downgrade';
+    map.tabIndex = 0;
+    box.replaceWith(map);
+    map.focus();
+  });
+});
+
 // Hero: flowing dot-mesh waves, after the banner artwork
 (() => {
   const canvas = document.getElementById('waves');

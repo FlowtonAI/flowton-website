@@ -23,9 +23,7 @@
 <link rel="alternate" hreflang="de-CH" href="https://www.flowton.io/">
 <link rel="alternate" hreflang="en" href="https://www.flowton.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.flowton.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,7 +74,7 @@
   <script>document.documentElement.classList.add('js');</script>
 
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
-    <a href="#" class="brand"><img src="/assets/icon.png" alt="" width="34" height="34"><span>Flowton</span></a>
+    <a href="#" class="brand" aria-label="Flowton"><img src="/assets/icon.png" alt="" width="34" height="34"><span>Flowton</span></a>
     <div class="nav-links">
       <a href="#loesungen">Lösungen</a>
       <a href="#ablauf">Ablauf</a>
@@ -408,7 +406,7 @@
             <div class="n">1</div>
             <h3>Erstgespräch und Zeitfresser-Check</h3>
             <p>Das Erstgespräch dauert 30 Minuten per Telefon oder Video und ist kostenlos. Für eine Website bekommen Sie danach direkt einen Fixpreis. Für Automatisierungen folgt der Zeitfresser-Check für CHF 500: Wir schauen Ihre Abläufe an und zeigen Ihnen schriftlich die drei grössten Zeitfresser, mit Franken-Betrag. Die Auswertung gehört Ihnen, auch wenn Sie danach nicht mit uns arbeiten.</p>
-            <span class="tag">Kostenlos</span>
+            <span class="tag">Erstgespräch kostenlos</span>
           </div>
           <div class="step reveal">
             <div class="n">2</div>
@@ -430,10 +428,10 @@
     <section id="garantie" style="padding-top: 0;">
       <div class="container">
         <div class="guarantee reveal">
-          <div class="seal"><span>RISIKO-<br>FREI</span></div>
+          <div class="seal"><span>GELD<br>ZURÜCK</span></div>
           <h2>Das Risiko <span class="grad">tragen wir.</span></h2>
           <p class="lead"><b>Website:</b> Ist sie nicht innert 3 Wochen online, nachdem wir Ihre Texte und Bilder haben, bekommen Sie die Anzahlung zurück. Sind Sie in den ersten 60 Tagen nicht zufrieden, bekommen Sie Ihr Geld zurück.</p>
-          <p class="lead"><b>Automatisierung:</b> Im Zeitfresser-Check legen wir gemeinsam fest, wie viele Stunden pro Woche sie sparen soll. Schafft sie das nach 60 Tagen nicht, bekommen Sie den vollen Betrag zurück.</p>
+          <p class="lead"><b>Automatisierung:</b> Im Zeitfresser-Check legen wir gemeinsam fest, wie viele Stunden pro Woche sie sparen soll. Schafft sie das nach 60 Tagen nicht, bekommen Sie den vollen Betrag zurück. Die Bedingungen stehen in den <a href="/agb/">AGB</a>.</p>
           <p class="scarce">Websites bauen wir ab sofort. Automatisierungen setzen wir persönlich auf, deshalb nehmen wir dafür neue Betriebe der Reihe nach über die Warteliste auf.</p>
           <a href="#kontakt" class="btn btn-primary">Erstgespräch anfragen <span class="arrow">→</span></a>
         </div>
@@ -454,7 +452,7 @@
           <div class="career"><span>Mechanik</span><i aria-hidden="true">→</i><span>Elektrik</span><i aria-hidden="true">→</i><span>Robotik</span><i aria-hidden="true">→</i><span>Programmierung</span></div>
           <div class="creds">
             <span class="creds-label">Ausbildung &amp; Stationen</span>
-            <div class="creds-row"><span class="cred"><img class="cs50" src="/assets/logos/cs50.png" alt="Harvard CS50" width="94" height="36" loading="lazy"></span><span class="cred"><img class="lw" src="/assets/logos/le-wagon.png" alt="Le Wagon" width="103" height="32" loading="lazy"></span><span class="cred"><img class="eth" src="/assets/logos/eth-asl.png" alt="ETH Zürich, Autonomous Systems Lab" width="116" height="40" loading="lazy"></span></div>
+            <div class="creds-row"><span class="cred"><b>Harvard CS50</b></span><span class="cred"><b>Le Wagon</b></span><span class="cred"><b>ETH Zürich, ASL</b></span></div>
           </div>
         </div>
         <div class="principles">
@@ -488,7 +486,7 @@
           </details>
           <details>
             <summary>Was kostet das?</summary>
-            <p>Websites gibt es ab CHF 2’400 zum Fixpreis. Hosting in der Schweiz, Updates und kleine Änderungen kosten CHF 89 pro Monat. Bei Automatisierungen hängt der Preis davon ab, was automatisiert wird. Deshalb bekommen Sie nach dem Zeitfresser-Check (CHF 500) einen schriftlichen Fixpreis, bevor wir etwas bauen. Für beides gilt die Geld-zurück-Garantie.</p>
+            <p>Websites gibt es ab CHF 2’400 zum Fixpreis. Hosting, Updates und kleine Änderungen kosten CHF 89 pro Monat. Bei Automatisierungen hängt der Preis davon ab, was automatisiert wird. Deshalb bekommen Sie nach dem Zeitfresser-Check (CHF 500) einen schriftlichen Fixpreis, bevor wir etwas bauen. Für beides gilt die Geld-zurück-Garantie.</p>
           </details>
           <details>
             <summary>Lohnt sich das für einen Betrieb mit sechs Leuten?</summary>
@@ -528,7 +526,7 @@
               <li>Fixpreis, bevor wir etwas bauen</li>
             </ul>
             <div class="map">
-              <iframe src="https://maps.google.com/maps?q=Flowton%2C%20St.%20Gallen&amp;ll=47.4272935,9.3731903&amp;z=15&amp;output=embed" title="Flowton auf der Karte, St. Gallen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="map-load" data-src="https://maps.google.com/maps?q=Flowton%2C%20St.%20Gallen&amp;ll=47.4272935,9.3731903&amp;z=15&amp;output=embed" data-title="Flowton auf der Karte, St. Gallen"><p>Die Karte kommt von Google Maps. Beim Laden wird Ihre IP-Adresse an Google übermittelt.</p><button type="button" class="btn btn-ghost">Karte laden</button></div>
               <a class="map-link" href="https://www.google.com/maps/place/Flowton/@47.4272935,9.3731903,17z/data=!4m6!3m5!1s0x479b1f5a2574c4a5:0x1f0fc8fdc9a79454!8m2!3d47.4272935!4d9.3731903!16s%2Fg%2F11ypxzs03b" target="_blank" rel="noopener"><span><b>Flowton</b> · St. Gallen</span><span>In Google Maps öffnen ↗</span></a>
             </div>
           </div>
@@ -540,8 +538,8 @@
               <div class="field"><label for="phone">Telefon <span style="color:var(--muted-2)">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
               <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="field"><label for="message">Was frisst bei Ihnen am meisten Zeit? <span style="color:var(--muted-2)">(optional)</span></label><textarea id="message" name="message"></textarea></div>
+              <p class="form-note">Wir verwenden Ihre Angaben nur, um mit Ihnen Kontakt aufzunehmen. Der Formulardienst FormSubmit leitet sie uns per E-Mail weiter (<a href="/datenschutz/">Datenschutz</a>). Lieber per E-Mail? <a href="mailto:contact@flowton.ch">contact@flowton.ch</a></p>
               <button type="submit" class="btn btn-primary">Erstgespräch anfragen <span class="arrow">→</span></button>
-              <p class="form-note">Wir verwenden Ihre Angaben nur, um mit Ihnen Kontakt aufzunehmen (<a href="/datenschutz/">Datenschutz</a>). Lieber per E-Mail? <a href="mailto:contact@flowton.ch">contact@flowton.ch</a></p>
             </form>
             <p class="success" id="successMsg">Danke! Wir melden uns persönlich, um einen Termin für Ihr Erstgespräch zu vereinbaren.</p>
           </div>
@@ -552,10 +550,10 @@
 
   <footer>
     <div class="container foot">
-      <a href="#" class="brand"><img src="/assets/icon.png" alt="" width="34" height="34">Flowton</a>
+      <a href="#" class="brand" aria-label="Flowton"><img src="/assets/icon.png" alt="" width="34" height="34">Flowton</a>
       <span>Websites &amp; Automatisierung für Haustechnik · Redingstrasse 8, 9000 St. Gallen</span>
       <a href="mailto:contact@flowton.ch">contact@flowton.ch</a>
-      <span>© 2026 Steiner Flowton · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/academy/" hreflang="en">Flowton Academy</a></span>
+      <span>© 2026 Steiner Flowton · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/agb/">AGB</a> · <a href="/academy/" hreflang="en">Flowton Academy</a></span>
     </div>
   </footer>
 
