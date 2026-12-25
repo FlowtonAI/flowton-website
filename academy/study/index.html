@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Study · Flowton Academy</title>
+<link rel="icon" href="/assets/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f3;color:#19181a;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:22px 5%;font-weight:600;letter-spacing:-.04em}
+header img{border-radius:7px}header a{color:inherit;text-decoration:none}
+main{max-width:590px;margin:12vh auto 0;padding:0 24px 50px;text-align:center}
+h1{letter-spacing:-.055em;font-weight:500;line-height:1.06;font-size:clamp(40px,6vw,60px);margin:14px 0 20px}
+p{color:#5e5c60;margin:0 auto 28px;max-width:435px}
+small,a{color:#4055a5}small{font-size:15px}
+button{background:#4055a5;color:white;padding:14px 24px;border-radius:13px;border:none;font:inherit;cursor:pointer}
+button:disabled{opacity:.6}
+#status{font-size:14px;margin:16px auto 40px}
+details{border-top:1px solid #deddda;padding:18px 0;text-align:left;font-size:15px}
+summary{cursor:pointer}details p{margin:12px 0 0}
+</style>
+</head>
+<body>
+<header><img src="/assets/icon.png" width="28" height="28" alt=""><a href="/academy/">Flowton Academy</a></header>
+<main>
+<small>AI Automation Foundations</small>
+<h1>Open your course.</h1>
+<p>Choose <strong>Flowton-Academy.html</strong> once on this device. Your lessons and progress stay in this browser.</p>
+<input id="file" type="file" accept=".html,text/html" hidden>
+<button id="choose">Choose course file</button>
+<p id="status" role="status">No login required. Your file stays on your device.</p>
+<details><summary>Studying on another device?</summary><p>Save the course file in iCloud Drive and select it here on each device. To transfer progress, open Progress → Notes and backups, export a backup and import it on the other device.</p></details>
+<details><summary>Need your course file?</summary><p>Contact <a href="mailto:contact@flowton.ch?subject=Flowton%20Academy%20course%20access">contact@flowton.ch</a> with your enrollment email. Keep your copy private.</p></details>
+<noscript>Enable JavaScript to use the interactive lessons.</noscript>
+</main>
+<script>
+const file=document.getElementById('file')
+const choose=document.getElementById('choose')
+const message=document.getElementById('status')
+const courseKey='flowton:personal:course'
+const expected='351ba34e2e91a743a4c9417419f5eb8f16e52de9f21e6bc82159d1f8a646a58c'
+async function launch(source){
+  const bytes=new TextEncoder().encode(source)
+  const hash=await crypto.subtle.digest('SHA-256',bytes)
+  const actual=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+  if(actual!==expected)throw Error('Choose an original Flowton-Academy.html file.')
+  try{localStorage.setItem(courseKey,source)}catch{}
+  document.open()
+  document.write(source)
+  document.close()
+}
+choose.onclick=()=>file.click()
+file.onchange=async()=>{
+  const entry=file.files[0]
+  if(!entry)return
+  try{
+    if(entry.size>500000)throw Error('Choose the original course file.')
+    await launch(await entry.text())
+  }catch(err){message.textContent=err.message;file.value=''}
+}
+window.addEventListener('load',()=>{
+try{
+  const saved=localStorage.getItem(courseKey)
+  if(saved)launch(saved).catch(()=>{message.textContent='Choose the latest course file to continue.'})
+}catch{message.textContent='Storage unavailable. Export a backup before leaving.'}
+},{once:true})
+</script>
+</body></html>
